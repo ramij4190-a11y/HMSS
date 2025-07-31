@@ -16,7 +16,21 @@ import { IStorage } from "./storage";
 // Initialize Firebase Admin
 if (!getApps().length) {
   try {
-    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_KEY!);
+    const serviceAccountKey = process.env.FIREBASE_SERVICE_ACCOUNT_KEY;
+    if (!serviceAccountKey) {
+      throw new Error('FIREBASE_SERVICE_ACCOUNT_KEY environment variable is not set');
+    }
+    
+    // Try to parse the service account key
+    let serviceAccount;
+    try {
+      serviceAccount = JSON.parse(serviceAccountKey);
+    } catch (parseError) {
+      console.error('Failed to parse FIREBASE_SERVICE_ACCOUNT_KEY as JSON:', parseError);
+      console.error('Key starts with:', serviceAccountKey.substring(0, 50) + '...');
+      throw new Error('Service account key must be valid JSON');
+    }
+    
     initializeApp({
       credential: cert(serviceAccount),
       projectId: "attendease-7b78c"

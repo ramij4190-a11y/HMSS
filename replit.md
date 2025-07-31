@@ -87,6 +87,15 @@ RESTful API endpoints organized by entity:
 - **Project ID**: attendease-7b78c
 - **Auth Domain**: attendease-7b78c.firebaseapp.com
 - **Storage Bucket**: attendease-7b78c.appspot.com
+- **Status**: Ready for integration, service account key needs to be properly configured
+- **Collections**: appointments, doctors, patients, users (existing Firestore data)
+
+#### Firebase Setup Instructions
+To complete the Firebase integration:
+1. The FIREBASE_SERVICE_ACCOUNT_KEY environment variable needs to contain the complete JSON service account file
+2. Currently it contains only the private key portion, causing JSON parsing errors
+3. Once properly configured, the app will automatically switch to your existing Firestore collections
+4. All existing PostgreSQL functionality will seamlessly transfer to Firebase Firestore
 
 ### UI Libraries
 - **Radix UI**: Headless UI primitives for accessibility
