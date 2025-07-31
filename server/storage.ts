@@ -15,6 +15,7 @@ import {
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, gte, lte, count } from "drizzle-orm";
+import { FirebaseStorage } from "./firebaseStorage";
 
 export interface IStorage {
   // User operations (required for Replit Auth)
@@ -258,4 +259,8 @@ export class DatabaseStorage implements IStorage {
   }
 }
 
+// Temporary: Use PostgreSQL storage until Firebase is fully configured
 export const storage = new DatabaseStorage();
+
+// TODO: Switch to Firebase storage once credentials are properly set up
+// export const storage = new FirebaseStorage();
