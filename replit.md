@@ -82,6 +82,12 @@ RESTful API endpoints organized by entity:
 - **Replit Auth**: Handles user authentication and profile management
 - **OpenID Connect**: Standard authentication protocol implementation
 
+### Firebase Integration
+- **Configuration**: Connected to attendease-7b78c Firebase project
+- **Project ID**: attendease-7b78c
+- **Auth Domain**: attendease-7b78c.firebaseapp.com
+- **Storage Bucket**: attendease-7b78c.appspot.com
+
 ### UI Libraries
 - **Radix UI**: Headless UI primitives for accessibility
 - **Tailwind CSS**: Utility-first CSS framework

@@ -3,12 +3,12 @@
 // For this implementation, we're using the backend API for data operations
 
 const FIREBASE_CONFIG = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "demo-api-key",
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "demo.firebaseapp.com",
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "demo-project",
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "demo.appspot.com",
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "123456789",
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || "demo-app-id"
+  apiKey: "AIzaSyBnP4WuOztuLppovcXfWEwMaPfDLbn091M",
+  authDomain: "attendease-7b78c.firebaseapp.com",
+  projectId: "attendease-7b78c",
+  storageBucket: "attendease-7b78c.appspot.com",
+  messagingSenderId: "221020911420",
+  appId: "1:221020911420:android:4d2c349c72021b800d1039"
 };
 
 // Initialize Firebase (placeholder for potential client-side Firebase features)

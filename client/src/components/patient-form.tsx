@@ -148,7 +148,7 @@ export function PatientForm({ patient, onClose, onSuccess }: PatientFormProps) {
                     <FormItem>
                       <FormLabel>Email (Optional)</FormLabel>
                       <FormControl>
-                        <Input type="email" placeholder="patient@email.com" {...field} />
+                        <Input type="email" placeholder="patient@email.com" {...field} value={field.value || ""} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -289,6 +289,7 @@ export function PatientForm({ patient, onClose, onSuccess }: PatientFormProps) {
                         placeholder="Previous conditions, surgeries, or significant medical events..." 
                         rows={4}
                         {...field} 
+                        value={field.value || ""}
                       />
                     </FormControl>
                     <FormMessage />
@@ -307,6 +308,7 @@ export function PatientForm({ patient, onClose, onSuccess }: PatientFormProps) {
                         placeholder="List any known allergies (medications, food, environmental)..." 
                         rows={3}
                         {...field} 
+                        value={field.value || ""}
                       />
                     </FormControl>
                     <FormMessage />
@@ -325,6 +327,7 @@ export function PatientForm({ patient, onClose, onSuccess }: PatientFormProps) {
                         placeholder="List current medications with dosages..." 
                         rows={3}
                         {...field} 
+                        value={field.value || ""}
                       />
                     </FormControl>
                     <FormMessage />

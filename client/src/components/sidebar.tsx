@@ -35,9 +35,9 @@ export function Sidebar() {
             return (
               <li key={item.name}>
                 <Link href={item.href}>
-                  <a
+                  <div
                     className={cn(
-                      "flex items-center space-x-3 px-4 py-3 rounded-lg font-medium transition-colors",
+                      "flex items-center space-x-3 px-4 py-3 rounded-lg font-medium transition-colors cursor-pointer",
                       isActive
                         ? "text-blue-600 bg-blue-50"
                         : "text-slate-600 hover:text-blue-600 hover:bg-slate-50"
@@ -45,7 +45,7 @@ export function Sidebar() {
                   >
                     <item.icon className="w-5 h-5" />
                     <span>{item.name}</span>
-                  </a>
+                  </div>
                 </Link>
               </li>
             );
