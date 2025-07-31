@@ -259,9 +259,5 @@ export class DatabaseStorage implements IStorage {
   }
 }
 
-// Temporary: Keep using PostgreSQL until Firebase service account is properly configured
-// The issue is that the environment variable contains only the private key, not the full JSON
-export const storage = new DatabaseStorage();
-
-// TODO: Switch to Firebase once the complete service account JSON is properly set
-// export const storage = new FirebaseStorage();
+// Use Firebase storage to connect to your existing Firestore collections
+export const storage = new FirebaseStorage();
