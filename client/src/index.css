@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(224, 71.4%, 4.1%);
+  --muted: hsl(220, 14.3%, 95.9%);
+  --muted-foreground: hsl(220, 8.9%, 46.1%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(224, 71.4%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(224, 71.4%, 4.1%);
+  --border: hsl(220, 13%, 91%);
+  --input: hsl(220, 13%, 91%);
+  --primary: hsl(220, 83%, 53%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(220, 14.3%, 95.9%);
+  --secondary-foreground: hsl(220, 9%, 9%);
+  --accent: hsl(220, 14.3%, 95.9%);
+  --accent-foreground: hsl(220, 9%, 9%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(224, 71.4%, 4.1%);
+  --radius: 0.5rem;
+  
+  /* Medical theme colors */
+  --medical-blue: hsl(220, 83%, 53%);
+  --medical-green: hsl(158, 77%, 38%);
+  --medical-red: hsl(0, 73%, 50%);
+  --medical-yellow: hsl(45, 93%, 47%);
+  --medical-gray: hsl(215, 16%, 47%);
+}
+
+.dark {
+  --background: hsl(224, 71.4%, 4.1%);
+  --foreground: hsl(210, 40%, 98%);
+  --muted: hsl(223, 47%, 11%);
+  --muted-foreground: hsl(215.4, 16.3%, 56.9%);
+  --popover: hsl(224, 71.4%, 4.1%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --card: hsl(224, 71.4%, 4.1%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --border: hsl(216, 12.2%, 16.9%);
+  --input: hsl(216, 12.2%, 16.9%);
+  --primary: hsl(220, 83%, 53%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(223, 47%, 11%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --accent: hsl(223, 47%, 11%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(216, 12.2%, 83.9%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Medical status indicators */
+.status-stable {
+  @apply bg-green-100 text-green-800;
+}
+
+.status-monitoring {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.status-critical {
+  @apply bg-red-100 text-red-800;
+}
+
+.status-available {
+  @apply bg-green-100 text-green-800;
+}
+
+.status-busy {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.status-unavailable {
+  @apply bg-red-100 text-red-800;
+}
+
+/* Appointment status styles */
+.appointment-scheduled {
+  @apply border-l-4 border-blue-500 bg-blue-50;
+}
+
+.appointment-confirmed {
+  @apply border-l-4 border-green-500 bg-green-50;
+}
+
+.appointment-completed {
+  @apply border-l-4 border-gray-500 bg-gray-50;
+}
+
+.appointment-cancelled {
+  @apply border-l-4 border-red-500 bg-red-50;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+/* Loading animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Medical form styling */
+.medical-form .form-section {
+  @apply space-y-6 p-6 bg-white rounded-lg border border-slate-200;
+}
+
+.medical-form .form-section h3 {
+  @apply text-lg font-semibold text-slate-800 border-b border-slate-200 pb-2;
+}
+
+/* Print styles for reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-break {
+    page-break-before: always;
+  }
+}
