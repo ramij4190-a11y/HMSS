@@ -254,22 +254,34 @@ export class FirebaseStorage implements IStorage {
   // Patient operations
   async getPatients(): Promise<Patient[]> {
     try {
-      const snapshot = await db.collection('patients').orderBy('createdAt', 'desc').get();
+      console.log('Firebase: Fetching patients from Firestore...');
+      const snapshot = await db.collection('patients').get();
+      console.log(`Firebase: Found ${snapshot.size} patient documents`);
+      
+      if (snapshot.empty) {
+        console.log('Firebase: No patients found in collection');
+        return [];
+      }
+      
       return snapshot.docs.map(doc => {
         const data = doc.data();
+        console.log(`Firebase: Processing patient document ${doc.id}:`, JSON.stringify(data, null, 2));
+        
+        // Map your existing Firebase fields to the app's expected fields
         return {
           id: doc.id,
-          name: data.name,
+          name: data.name || data.patientName || '',
           email: data.email || null,
-          phone: data.phone,
-          dateOfBirth: data.dateOfBirth ? this.timestampToDate(data.dateOfBirth) : new Date(),
-          gender: data.gender,
-          address: data.address,
-          emergencyContact: data.emergencyContact || data.emergency_contact || '',
+          phone: data.phone || data.phoneNumber || '',
+          dateOfBirth: data.dateOfBirth ? this.timestampToDate(data.dateOfBirth) : 
+                      data.dob ? new Date(parseInt(data.dob)) : new Date(),
+          gender: data.gender || data.sex || 'not specified',
+          address: data.address || data.patientAddress || '',
+          emergencyContact: data.emergencyContact || data.emergency_contact || data.emergencyContactNumber || '',
           healthStatus: data.healthStatus || data.health_status || 'stable',
-          medicalHistory: data.medicalHistory || data.medical_history || null,
-          allergies: data.allergies || null,
-          currentMedications: data.currentMedications || data.current_medications || null,
+          medicalHistory: data.medicalHistory || data.medical_history || data.medicalRecord || null,
+          allergies: data.allergies || data.allergyInfo || null,
+          currentMedications: data.currentMedications || data.current_medications || data.medications || null,
           createdAt: data.createdAt ? this.timestampToDate(data.createdAt) : new Date(),
           updatedAt: data.updatedAt ? this.timestampToDate(data.updatedAt) : new Date(),
         };
@@ -395,11 +407,20 @@ export class FirebaseStorage implements IStorage {
   // Appointment operations
   async getAppointments(): Promise<AppointmentWithDetails[]> {
     try {
-      const snapshot = await db.collection('appointments').orderBy('appointmentDate', 'desc').get();
+      console.log('Firebase: Fetching appointments from Firestore...');
+      const snapshot = await db.collection('appointments').get();
+      console.log(`Firebase: Found ${snapshot.size} appointment documents`);
+      
+      if (snapshot.empty) {
+        console.log('Firebase: No appointments found in collection');
+        return [];
+      }
+      
       const appointments = [];
       
       for (const doc of snapshot.docs) {
         const data = doc.data();
+        console.log(`Firebase: Processing appointment document ${doc.id}:`, JSON.stringify(data, null, 2));
         
         // Fetch patient and doctor details
         const [patientDoc, doctorDoc] = await Promise.all([
