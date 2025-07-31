@@ -259,8 +259,8 @@ export class DatabaseStorage implements IStorage {
   }
 }
 
-// Temporary: Use PostgreSQL storage until Firebase is fully configured
+// Temporary: Switch back to PostgreSQL until Firebase service account is properly formatted
 export const storage = new DatabaseStorage();
 
-// TODO: Switch to Firebase storage once credentials are properly set up
+// TODO: Use Firebase storage once the service account JSON is properly set up
 // export const storage = new FirebaseStorage();

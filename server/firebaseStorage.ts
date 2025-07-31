@@ -16,11 +16,15 @@ import { IStorage } from "./storage";
 // Initialize Firebase Admin
 if (!getApps().length) {
   try {
+    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_KEY!);
     initializeApp({
+      credential: cert(serviceAccount),
       projectId: "attendease-7b78c"
     });
+    console.log('Firebase initialized successfully');
   } catch (error) {
-    console.warn('Firebase initialization failed, using fallback:', error);
+    console.error('Firebase initialization failed:', error);
+    throw error;
   }
 }
 
