@@ -123,9 +123,18 @@ export class FirebaseStorage implements IStorage {
   // Doctor operations
   async getDoctors(): Promise<Doctor[]> {
     try {
-      const snapshot = await db.collection('doctors').orderBy('createdAt', 'desc').get();
+      console.log('Firebase: Fetching doctors from Firestore...');
+      const snapshot = await db.collection('doctors').get();
+      console.log(`Firebase: Found ${snapshot.size} doctor documents`);
+      
+      if (snapshot.empty) {
+        console.log('Firebase: No doctors found in collection');
+        return [];
+      }
+      
       return snapshot.docs.map(doc => {
         const data = doc.data();
+        console.log(`Firebase: Processing doctor document ${doc.id}:`, JSON.stringify(data, null, 2));
         return {
           id: doc.id,
           name: data.name,
