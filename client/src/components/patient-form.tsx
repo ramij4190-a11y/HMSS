@@ -40,7 +40,7 @@ export function PatientForm({ patient, onClose, onSuccess }: PatientFormProps) {
       name: patient?.name || "",
       email: patient?.email || "",
       phone: patient?.phone || "",
-      dateOfBirth: patient?.dateOfBirth ? new Date(patient.dateOfBirth) : new Date(),
+      dateOfBirth: patient?.dateOfBirth ? new Date(patient.dateOfBirth).toISOString().split('T')[0] : "",
       gender: patient?.gender || "",
       address: patient?.address || "",
       emergencyContact: patient?.emergencyContact || "",
@@ -180,7 +180,7 @@ export function PatientForm({ patient, onClose, onSuccess }: PatientFormProps) {
                           type="date"
                           {...field}
                           value={field.value instanceof Date ? field.value.toISOString().split('T')[0] : field.value}
-                          onChange={(e) => field.onChange(new Date(e.target.value))}
+                          onChange={(e) => field.onChange(e.target.value)}
                         />
                       </FormControl>
                       <FormMessage />

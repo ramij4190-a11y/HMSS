@@ -59,8 +59,8 @@ export function AppointmentForm({ appointment, onClose, onSuccess }: Appointment
       patientId: appointment?.patientId || "",
       doctorId: appointment?.doctorId || "",
       appointmentDate: appointment?.appointmentDate 
-        ? new Date(appointment.appointmentDate) 
-        : new Date(),
+        ? formatDateTimeLocal(new Date(appointment.appointmentDate))
+        : "",
       duration: appointment?.duration || 30,
       type: appointment?.type || "",
       status: appointment?.status || "scheduled",
@@ -218,7 +218,7 @@ export function AppointmentForm({ appointment, onClose, onSuccess }: Appointment
                           type="datetime-local"
                           {...field}
                           value={field.value instanceof Date ? formatDateTimeLocal(field.value) : field.value}
-                          onChange={(e) => field.onChange(new Date(e.target.value))}
+                          onChange={(e) => field.onChange(e.target.value)}
                         />
                       </FormControl>
                       <FormMessage />
